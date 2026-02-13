@@ -1,0 +1,19 @@
+version: '3.9'
+services:
+  api:
+    build: ./server
+    environment:
+      - GATEWAY_BASE=${GATEWAY_BASE:-http://127.0.0.1:18789}
+      - GATEWAY_TOKEN=${GATEWAY_TOKEN}
+      - MC_API_TOKEN=${MC_API_TOKEN}
+      - MC_ENABLE_EXEC=${MC_ENABLE_EXEC:-false}
+    ports:
+      - "8089:8089"
+    restart: unless-stopped
+  web:
+    build: ./web
+    environment:
+      - VITE_API_BASE=http://localhost:8089
+    ports:
+      - "5173:5173"
+    restart: unless-stopped
